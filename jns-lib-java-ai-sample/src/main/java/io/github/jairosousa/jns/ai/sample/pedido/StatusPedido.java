@@ -10,4 +10,12 @@ public enum StatusPedido {
             case CRIADO, CANCELADO -> false;
         };
     }
+
+    /** Depois de enviado, o pedido não pode mais ser cancelado: o caminho passa a ser a devolução. */
+    public boolean permiteCancelar() {
+        return switch (this) {
+            case CRIADO, PAGO -> true;
+            case ENVIADO, ENTREGUE, CANCELADO -> false;
+        };
+    }
 }

@@ -19,8 +19,9 @@ public class PedidoService {
         this.repository = repository;
     }
 
-    public Optional<PedidoResumo> buscar(Long id) {
-        return repository.findById(id).map(PedidoResumo::de);
+    /** Só devolve o pedido se ele for do cliente. Não existe versão sem o clienteId, de propósito. */
+    public Optional<PedidoResumo> buscar(Long clienteId, Long id) {
+        return repository.findByIdAndClienteId(id, clienteId).map(PedidoResumo::de);
     }
 
     public List<PedidoResumo> listarPorCliente(Long clienteId) {

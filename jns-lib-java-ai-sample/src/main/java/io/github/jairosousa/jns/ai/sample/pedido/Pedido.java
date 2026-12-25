@@ -54,6 +54,14 @@ public class Pedido {
         return itens.stream().map(ItemPedido::subtotal).reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
+    public void cancelar() {
+        if (!status.permiteCancelar()) {
+            throw new CancelamentoNaoPermitidoException(
+                    "O pedido " + id + " está " + status + " e não pode ser cancelado");
+        }
+        this.status = StatusPedido.CANCELADO;
+    }
+
     public Long getId() {
         return id;
     }

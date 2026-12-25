@@ -14,14 +14,30 @@ spring:
       ddl-auto: update   # estudo: o Hibernate cria/ajusta as tabelas. Em produção: Flyway/Liquibase
     open-in-view: false
   ai:
+    # Memória de conversa do agente: tabela SPRING_AI_CHAT_MEMORY no mesmo banco
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always   # estudo; o script usa CREATE TABLE IF NOT EXISTS
+    # Limite de passos do agente, por pergunta. O padrão do Spring AI é bem alto (40 por tool, 150 no total).
+    tools:
+      limits:
+        max-calls-per-tool-default: 5
+        max-total-tool-calls: 8
+        on-limit-exceeded: throw   # interrompe o loop; return_error_response só avisa o modelo
     anthropic:
       api-key: ${ANTHROPIC_API_KEY:}
+      timeout: 60s       # por tentativa
+      max-retries: 1
       chat:
         model: claude-opus-5-5
         # Teto de saída (inclui o raciocínio do modelo). Com 2048 as respostas longas eram cortadas.
         max-tokens: 8192
     openai:
       api-key: ${OPENAI_API_KEY:}
+      timeout: 60s
+      max-retries: 1
       chat:
         model: gpt-5.5
     ollama:
@@ -40,6 +56,13 @@ jns:
       "[gpt-5.5]": { entrada: 5.00, saida: 30.00 }
       "[gpt-5.4-mini]": { entrada: 0.75, saida: 4.50 }
       "[llama3.2]": { entrada: 0.00, saida: 0.00 }
+
+# Métricas em /actuator/metrics (usuário admin). O Spring AI já publica tokens e tempo de cada tool.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, metrics
 
 logging:
   level:
