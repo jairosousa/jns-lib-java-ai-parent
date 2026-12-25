@@ -1,0 +1,18 @@
+# Infraestrutura local de desenvolvimento.
+#   docker compose up -d      → sobe o PostgreSQL
+#   docker compose down       → para (os dados ficam no volume)
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: jns-ai-postgres
+    environment:
+      POSTGRES_DB: jns_ai
+      POSTGRES_USER: jns
+      POSTGRES_PASSWORD: jns   # senha só de desenvolvimento local
+    ports:
+      - "5432:5432"
+    volumes:
+      - jns-ai-pgdata:/var/lib/postgresql
+
+volumes:
+  jns-ai-pgdata:
