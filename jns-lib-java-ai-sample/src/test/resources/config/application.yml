@@ -1,0 +1,11 @@
+# Só existe no classpath de TESTE. Arquivos em config/ têm prioridade sobre o application.yml
+# principal, então todos os testes usam H2 em memória (sem Docker, sem PostgreSQL).
+spring:
+  datasource:
+    # um banco novo por contexto Spring (random.uuid), para os testes não interferirem entre si
+    url: jdbc:h2:mem:${random.uuid};DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop

@@ -4,6 +4,15 @@ spring:
   profiles:
     # Sem perfil informado, usa a Anthropic. Troque com --spring.profiles.active=openai|ollama
     default: anthropic
+  # PostgreSQL do compose.yaml (na raiz do projeto): docker compose up -d
+  datasource:
+    url: jdbc:postgresql://localhost:5432/jns_ai
+    username: jns
+    password: jns
+  jpa:
+    hibernate:
+      ddl-auto: update   # estudo: o Hibernate cria/ajusta as tabelas. Em produção: Flyway/Liquibase
+    open-in-view: false
   ai:
     anthropic:
       api-key: ${ANTHROPIC_API_KEY:}
